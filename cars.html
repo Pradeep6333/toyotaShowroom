@@ -1,0 +1,556 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars</title>
+    <link rel="icon" type="image/jpeg" href="TLogo.jpeg">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 105px;
+            background-color: black;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 200;
+
+        }
+
+        main {
+            margin-top: 105px;
+        }
+
+        .lhead img {
+            width: 80px;
+            height: 65px;
+        }
+
+        .lhead {
+            display: flex;
+            flex-direction: row;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 0 50px;
+        }
+
+        .lhead p {
+            font-weight: bolder;
+            font-size: xx-large;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin: 0 50px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: medium;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: gray
+        }
+
+        .active {
+            color: rgb(242, 92, 84);
+        }
+
+        .active:hover {
+            color: rgb(242, 92, 84);
+        }
+        .cars{
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px;
+            margin:30px;
+            justify-content: center;
+            align-items: center;
+        }
+        .car img{
+            width: 180px;
+        }
+        .specs{
+            display: none;
+        }
+        #hatchbacks, #sedans, #suvs, #mpvs{
+            display: none;
+        }
+        main{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .cartype{
+            position: sticky;
+            top:105px;
+            padding: 25px 0;
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            background: white;
+            z-index: 100;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+        .cartype span{
+            font-weight: bold;
+            letter-spacing: 1px;  
+        }
+        .cartype span:hover{
+            color: gray;
+            cursor: pointer;
+        }
+
+        .car{
+            box-shadow: 0px 2px 6px rgb(171, 171, 171);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 5px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            margin: 10px;
+        }
+        .car:hover {
+            color: rgb(242, 92, 84);
+            transform: scale(1.05);
+        }
+
+        .specs{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            justify-content: center;
+            transition: 0.3s;
+            gap: 6px;
+            box-shadow: 5px 10px 10px gray;
+        }
+        .car:focus{
+            transform: scale(1.05);
+        }
+        .car:focus .specs{
+            opacity: 1;
+        }
+        .specs h3{
+            color: rgb(242, 92, 84);
+            text-align: center;
+        }
+         .cartype .active:hover{
+            color: rgb(242, 92, 84);
+        }
+        .cartype .active{
+            color: rgb(242, 92, 84);
+        }
+        
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="lhead">
+            <img src="TLogo.jpeg">
+            <p>FORTUNE TOYOTA</p>
+        </div>
+        <nav>
+            <a href="index.html" class="">Home</a>
+            <a href="cars.html" class="active">Cars</a>
+            <a href="service.html" class="">Service</a>
+            <a href="testdrive.html" class="">Book a Test Drive</a>
+            <a href="contact.html" class="">Contact Us</a>
+        </nav>
+    </header>
+    <main>
+        <div class="cartype">
+            <span class="ct active" onclick="filtercars('all', this)">ALL</span>
+            <span class="ct" onclick="filtercars('hatchbacks', this)">HATCHBACKS</span>
+            <span class="ct" onclick="filtercars('sedans', this)">SEDANS</span>
+            <span class="ct" onclick="filtercars('suvs', this)">SUVS</span>
+            <span class="ct" onclick="filtercars('mpvs', this)">MPVS</span>
+
+        </div>
+
+
+
+        <div class="cars" id="all">
+            <div class="car" tabindex="0">
+                <img src="glanza.jpg" alt="glanza">
+                <p>Glanza</p>
+                <div class="specs">
+                    <h3>Glanza</h3>
+                    <p>Engine: 1.2L Petrol</p>
+                    <p>Mileage: 22 km/l</p>
+                    <p>Power: 88 bhp</p>
+                    <p>₹6.46 - 9.44 Lakh</p>
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="Car-Resize-Taisor.jpg" alt="taisor">
+                <p>Urban Cruiser Taisor</p>
+                <div class="specs">
+                    <h3>Urban Cruiser Taisor</h3>
+                    <p>Engine: 1.0L Turbo / 1.2L Petrol</p>
+                    <p>Mileage: 20 km/l</p>
+                    <p>Power: 99 bhp</p>
+                    <p>₹7.74 - 13.04 Lakh</p>
+                </div>
+            </div>
+            
+            
+
+            <div class="car" tabindex="0">
+                <img src="rumion.jpg" alt="rumion">
+                <p>Rumion</p>
+                <div class="specs">
+                    <h3>Rumion</h3>
+                    <p>Engine: 1.5L Petrol / CNG</p>
+                    <p>Mileage: 20 km/l</p>
+                    <p>Power: 103 bhp</p>
+                    <p>₹10.44 - 13.73 Lakh</p>
+
+                </div>
+            </div>
+            
+
+            <div class="car" tabindex="0">
+                <img src="urban-cruiser-hyryder.jpg" alt="hyryder">
+                <p>Urban Cruiser Hyryder</p>
+                <div class="specs">
+                    <h3>Urban Cruiser Hyryder</h3>
+                    <p>Engine: 1.5L Hybrid</p>
+                    <p>Mileage: 27 km/l</p>
+                    <p>Power: 116 bhp</p>
+                    <p>₹11.14 - 20.19 Lakh</p>
+
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="innova-crysta.jpg" alt="crysta">
+                <p>Innova Crysta</p>
+                <div class="specs">
+                    <h3>Innova Crysta</h3>
+                    <p>Engine: 2.4L Diesel</p>
+                    <p>Mileage: 16 km/l</p>
+                    <p>Power: 148 bhp</p>
+                    <p>₹19.99 - 26.30 Lakh</p>
+
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="innova-hycross.jpg" alt="hycross">
+                <p>Innova Hycross</p>
+                <div class="specs">
+                    <h3>Innova Hycross</h3>
+                    <p>Engine: 2.0L Hybrid</p>
+                    <p>Mileage: 23 km/l</p>
+                    <p>Power: 186 bhp</p>
+                    <p>₹19.77 - 30.98 Lakh</p>
+
+                </div>
+            </div>
+            
+
+            <div class="car" tabindex="0">
+                <img src="hilux.jpg" alt="hilux">
+                <p>Hilux</p>
+                <div class="specs">
+                    <h3>Hilux</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 12 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹30.40 - 37.90 Lakh</p>
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="fortuner.jpg" alt="fortuner">
+                <p>Fortuner</p>
+                <div class="specs">
+                    <h3>Fortuner</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 14 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹33 - 51 Lakh</p>
+
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="legender.jpg" alt="legender">
+                <p>Legender</p>
+                <div class="specs">
+                    <h3>Legender</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 14 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹43.66 - 47.64 Lakh</p>
+
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="vellfire.jpg" alt="vellfire">
+                <p>Vellfire</p>
+                <div class="specs">
+                    <h3>Vellfire</h3>
+                    <p>Engine: 2.5L Hybrid</p>
+                    <p>Mileage: 16 km/l</p>
+                    <p>Power: 190 bhp</p>
+                    <p>₹1.22 - 1.32 Cr</p>
+
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="land-cruiser-300.jpg" alt="lc300">
+                <p>Land Cruiser 300</p>
+                <div class="specs">
+                    <h3>Land Cruiser 300</h3>
+                    <p>Engine: 3.3L V6 Diesel</p>
+                    <p>Mileage: 11 km/l</p>
+                    <p>Power: 305 bhp</p>
+                    <p>₹2.10 Cr</p>
+                </div>
+            </div>
+
+            <div class="car" tabindex="0">
+                <img src="ft-camry.jpeg" alt="camry">
+                <p>Camry</p>
+                <div class="specs">
+                    <h3>Camry</h3>
+                    <p>Engine: 2.5L Hybrid Petrol</p>
+                    <p>Mileage: 23 km/l</p>
+                    <p>Power: 218 bhp</p>
+                    <p>₹46.17 Lakh</p>
+
+                </div>
+            </div>
+            
+            
+            
+        </div>
+        
+
+        <div class="cars" id="hatchbacks">
+            <div class="car" tabindex="0">
+                <img src="glanza.jpg" alt="glanza">
+                <p>Glanza</p>
+                <div class="specs">
+                    <h3>Glanza</h3>
+                    <p>Engine: 1.2L Petrol</p>
+                    <p>Mileage: 22 km/l</p>
+                    <p>Power: 88 bhp</p>
+                    <p>₹6.46 - 9.44 Lakh</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cars" id="sedans">
+            <div class="car" tabindex="0">
+                <img src="ft-camry.jpeg" alt="camry">
+                <p>Camry</p>
+                <div class="specs">
+                    <h3>Camry</h3>
+                    <p>Engine: 2.5L Hybrid Petrol</p>
+                    <p>Mileage: 23 km/l</p>
+                    <p>Power: 218 bhp</p>
+                    <p>₹46.17 Lakh</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cars" id="suvs">
+            <div class="car" tabindex="0">
+                <img src="Car-Resize-Taisor.jpg" alt="taisor">
+                <p>Urban Cruiser Taisor</p>
+                <div class="specs">
+                    <h3>Urban Cruiser Taisor</h3>
+                    <p>Engine: 1.0L Turbo / 1.2L Petrol</p>
+                    <p>Mileage: 20 km/l</p>
+                    <p>Power: 99 bhp</p>
+                    <p>₹7.74 - 13.04 Lakh</p>
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="urban-cruiser-hyryder.jpg" alt="hyryder">
+                <p>Urban Cruiser Hyryder</p>
+                <div class="specs">
+                    <h3>Urban Cruiser Hyryder</h3>
+                    <p>Engine: 1.5L Hybrid</p>
+                    <p>Mileage: 27 km/l</p>
+                    <p>Power: 116 bhp</p>
+                    <p>₹11.14 - 20.19 Lakh</p>
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="hilux.jpg" alt="hilux">
+                <p>Hilux</p>
+                <div class="specs">
+                    <h3>Hilux</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 12 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹30.40 - 37.90 Lakh</p>
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="fortuner.jpg" alt="fortuner">
+                <p>Fortuner</p>
+                <div class="specs">
+                    <h3>Fortuner</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 14 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹33 - 51 Lakh</p>
+
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="legender.jpg" alt="legender">
+                <p>Legender</p>
+                <div class="specs">
+                    <h3>Legender</h3>
+                    <p>Engine: 2.8L Diesel</p>
+                    <p>Mileage: 14 km/l</p>
+                    <p>Power: 201 bhp</p>
+                    <p>₹43.66 - 47.64 Lakh</p>
+
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="land-cruiser-300.jpg" alt="lc300">
+                <p>Land Cruiser 300</p>
+                <div class="specs">
+                    <h3>Land Cruiser 300</h3>
+                    <p>Engine: 3.3L V6 Diesel</p>
+                    <p>Mileage: 11 km/l</p>
+                    <p>Power: 305 bhp</p>
+                    <p>₹2.10 Cr</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cars" id="mpvs">
+            <div class="car" tabindex="0">
+                <img src="rumion.jpg" alt="rumion">
+                <p>Rumion</p>
+                <div class="specs">
+                    <h3>Rumion</h3>
+                    <p>Engine: 1.5L Petrol / CNG</p>
+                    <p>Mileage: 20 km/l</p>
+                    <p>Power: 103 bhp</p>
+                    <p>₹10.44 - 13.73 Lakh</p>
+
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="innova-crysta.jpg" alt="crysta">
+                <p>Innova Crysta</p>
+                <div class="specs">
+                    <h3>Innova Crysta</h3>
+                    <p>Engine: 2.4L Diesel</p>
+                    <p>Mileage: 16 km/l</p>
+                    <p>Power: 148 bhp</p>
+                    <p>₹19.99 - 26.30 Lakh</p>
+
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="innova-hycross.jpg" alt="hycross">
+                <p>Innova Hycross</p>
+                <div class="specs">
+                    <h3>Innova Hycross</h3>
+                    <p>Engine: 2.0L Hybrid</p>
+                    <p>Mileage: 23 km/l</p>
+                    <p>Power: 186 bhp</p>
+                    <p>₹19.77 - 30.98 Lakh</p>
+
+                </div>
+            </div>
+            <div class="car" tabindex="0">
+                <img src="vellfire.jpg" alt="vellfire">
+                <p>Vellfire</p>
+                <div class="specs">
+                    <h3>Vellfire</h3>
+                    <p>Engine: 2.5L Hybrid</p>
+                    <p>Mileage: 16 km/l</p>
+                    <p>Power: 190 bhp</p>
+                    <p>₹1.22 - 1.32 Cr</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function filtercars(type, element){
+            let cars=document.querySelectorAll(".cars");
+            let buttons=document.querySelectorAll(".ct");
+
+            for(let i=0; i<buttons.length; i++){
+                buttons[i].classList.remove("active");
+            }
+            element.classList.add("active");
+
+            for(let i=0; i<cars.length; i++){
+                cars[i].style.display="none";
+            }
+
+            let selectedcars=document.getElementById(type);
+            selectedcars.style.display="grid";
+
+        }
+    </script>
+
+
+</body>
+
+</html>

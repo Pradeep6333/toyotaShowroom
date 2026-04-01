@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact us</title>
+    <link rel="icon" type="image/jpeg" href="TLogo.jpeg">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 15vh;
+            background-color: black;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+        }
+
+        main {
+            height: 85vh;
+            margin-top: 15vh;
+        }
+
+        .lhead img {
+            width: 80px;
+            height: 65px;
+        }
+
+        .lhead {
+            display: flex;
+            flex-direction: row;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 0 50px;
+        }
+
+        .lhead p {
+            font-weight: bolder;
+            font-size: xx-large;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin: 0 50px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: medium;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: gray
+        }
+
+        .active {
+            color: rgb(242, 92, 84);
+        }
+
+        .active:hover {
+            color: rgb(242, 92, 84);
+        }
+
+        .container {
+            margin: 30px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        .locations {
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            justify-content: center;
+        }
+
+        .location {
+            padding: 30px;
+            line-height: 30px;
+            box-shadow: 3px 3px 15px rgb(206, 206, 206);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contactbox {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            margin-left: 90px;
+        }
+
+        .location a {
+            text-decoration: none;
+            padding: 8px 12px;
+            background-color: black;
+            color: white;
+            transition: 0.3s;
+            border-radius: 3px;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+            align-self: center;
+
+        }
+
+        .location a:hover {
+            background-color: rgb(242, 92, 84);
+        }
+
+        .contactbox h1 {
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .contactbox p {
+            color: gray;
+        }
+
+        .contactbox {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .contactboxright {
+            margin-right: 90px;
+            margin-top: 10px;
+        }
+
+        .contactboxright p {
+            line-height: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="lhead">
+            <img src="TLogo.jpeg">
+            <p>FORTUNE TOYOTA</p>
+        </div>
+        <nav>
+            <a href="index.html" class="">Home</a>
+            <a href="cars.html" class="">Cars</a>
+            <a href="service.html" class="">Service</a>
+            <a href="testdrive.html" class="">Book a Test Drive</a>
+            <a href="contact.html" class="active">Contact Us</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <div class="contactbox">
+                <div class="contactboxleft">
+                    <h1>Contact Us</h1>
+                    <p>Experience Toyota excellence. Reach out to our showroom for personalized assistance.</p>
+                </div>
+                <div class="contactboxright">
+                    <p>Mon - Sun : 10:00 AM - 9:00 PM <br></p>
+                    <p>Ph no : +91 06969 69000</p>
+                </div>
+            </div>
+            <div class="locations">
+                <div class="location">
+                    <h3>Fortune Toyota Sales,<br>Service & U-Trust |<br>Kushaiguda</h3>
+                    <p>
+                        No 9-883, Plot No 9 – 7,<br>
+                        Mamilla Narayana Colony,<br>
+                        Nagaram, Hyderabad,<br>
+                        Secunderabad, Telangana<br>
+                        500062
+                    </p>
+                    <a href="https://www.google.com/maps/search/Fortune+Toyota+Sales,+Service+%26+U-Trust+%7C+Kushaiguda+No+9-883,+Plot+No+9+%E2%80%93+7,+Mamilla+Narayana+Colony,+Nagaram,+Hyderabad,+Secunderabad,+Telangana+500062/@17.4830889,78.593514,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank">Navigate</a>
+                </div>
+
+                <div class="location">
+                    <h3>Fortune Toyota<br>Sanathnagar Sales,<br>Service & U-Trust</h3>
+                    <p>
+                        30&31, Sanath Nagar Main<br>
+                        Rd, Sanath Nagar IE, Sanath<br>
+                        Nagar, Hyderabad, Telangana<br>
+                        500018
+                    </p>
+                    <a href="https://www.google.com/maps/place/Fortune+Toyota+Sanathnagar+Sales,+Service+%26+U-Trust/@17.4568598,78.4435083,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb91c63b11406d:0xafba460e11b676bb!8m2!3d17.4568547!4d78.4460832!16s%2Fg%2F11ty171h1m?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank">Navigate</a>
+                </div>
+
+                <div class="location">
+                    <h3>Fortune Toyota<br>Showroom & U-Trust-<br>Tolichowki</h3>
+                    <p>
+                        Fortune Motorcars Private<br>
+                        Limited, Moghal Residency,<br>
+                        9-4-76/A/6, opp. Nizam<br>
+                        Colony, Toli Chowki,<br>
+                        Hyderabad, Telangana<br>
+                        500008
+                    </p>
+                    <a href="https://www.google.com/maps/place/Fortune+Toyota+Showroom+%26+U-Trust-+Tolichowki/@17.3984483,78.4163785,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb96e7d0496219:0xb1b1c3fa4fd6d177!8m2!3d17.3984432!4d78.4189534!16s%2Fg%2F11v05qbt6t?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank">Navigate</a>
+
+                </div>
+
+                <div class="location">
+                    <h3>Fortune Toyota Service<br>Center - Tolichowki</h3>
+                    <p>
+                        OPP TO SHAHI GARDEN<br>
+                        TOLICHOWKI 7 TOMBS ROAD,<br>
+                        Chabra Enclave Rd, beside<br>
+                        GATE OF, Hyderabad,<br>
+                        Telangana 500008
+                    </p>
+                    <a href="https://www.google.com/maps/place/Fortune+Toyota+Service+Center+-+Tolichowki/@17.3990734,78.4087481,17z/data=!3m2!4b1!5s0x3bcb96ea44d54e9d:0x283365d5cdbe1e07!4m6!3m5!1s0x3bcb97ea4966eb65:0x95867e31aebdad49!8m2!3d17.3990683!4d78.411323!16s%2Fg%2F11t5l1fdyp?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank">Navigate</a>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+
+</body>
+
+</html>

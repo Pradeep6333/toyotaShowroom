@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestDrive</title>
+    <link rel="icon" type="image/jpeg" href="TLogo.jpeg">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 15vh;
+            background-color: black;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+        }
+
+        main {
+            height: 85vh;
+            margin-top: 15vh;
+        }
+
+        .lhead img {
+            width: 80px;
+            height: 65px;
+        }
+
+        .lhead {
+            display: flex;
+            flex-direction: row;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 0 50px;
+        }
+
+        .lhead p {
+            font-weight: bolder;
+            font-size: xx-large;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin: 0 50px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: medium;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: gray
+        }
+
+        .active {
+            color: rgb(242, 92, 84);
+        }
+
+        .active:hover {
+            color: rgb(242, 92, 84);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: row;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .formbox,
+        .imagebox {
+            width: 50%;
+        }
+
+        .container h1 {
+            margin-bottom: 10px;
+        }
+
+        .container p {
+            margin-bottom: 25px;
+            color: gray;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            background: black;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgb(242, 92, 84);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="lhead">
+            <img src="TLogo.jpeg">
+            <p>FORTUNE TOYOTA</p>
+        </div>
+        <nav>
+            <a href="index.html" class="">Home</a>
+            <a href="cars.html" class="">Cars</a>
+            <a href="service.html" class="">Service</a>
+            <a href="testdrive.html" class="active">Book a Test Drive</a>
+            <a href="contact.html" class="">Contact Us</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <div class="imagebox">
+                <img src="testdrive.jpg" width="600px" alt="ToyotaTestDrive">
+            </div>
+            <div class="formbox">
+
+                <h1>Book a Test Drive</h1>
+                <p>Experience your favourite Toyota before buying.</p>
+
+                <form>
+
+                    <div class="row">
+                        <input type="text" placeholder="First Name *" required>
+                        <input type="text" placeholder="Last Name *" required>
+                    </div>
+
+                    <div class="row">
+                        <input type="tel" placeholder="Phone Number *" required>
+                        <input type="email" placeholder="Email Address *" required>
+                    </div>
+
+                    <select required>
+                        <option value="">Select Car Model</option>
+                        <option>Glanza</option>
+                        <option>Urban Cruiser Taisor</option>
+                        <option>Rumion</option>
+                        <option>Urban Cruiser Hyryder</option>
+                        <option>Innova Crysta</option>
+                        <option>Innova Hycross</option>
+                        <option>Fortuner</option>
+                        <option>Legender</option>
+                        <option>Camry</option>
+                    </select>
+
+                    <div class="row">
+                        <input type="date" required>
+                        <input type="time" required>
+                    </div>
+
+                    <select required>
+                        <option value="">Select City</option>
+                        <option>Hyderabad</option>
+                        <option>Vijayawada</option>
+                        <option>Visakhapatnam</option>
+                        <option>Bangalore</option>
+                        <option>Chennai</option>
+                    </select>
+
+
+                    <button type="submit">Book Test Drive</button>
+
+                </form>
+            </div>
+
+
+        </div>
+    </main>
+
+
+</body>
+
+</html>
